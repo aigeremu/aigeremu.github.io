@@ -358,3 +358,943 @@ try {
 
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aigeremu Jiaerken | Data Science Portfolio</title>
+
+<style>
+:root {
+  --cream: #FFFCF6;
+  --peach: #E5BAA4;
+  --green: #A3B18A;
+  --brown: #3B3029;
+  --muted: #876A55;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: Georgia, "Noto Serif SC", serif;
+  line-height: 1.8;
+}
+
+main {
+  max-width: 960px;
+  margin: auto;
+  padding: 40px 28px;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+button {
+  border: 1px solid #D8C8B8;
+  background: transparent;
+  color: var(--brown);
+  padding: 7px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button.active, button:hover {
+  background: #F3E6DB;
+}
+
+header {
+  padding: 55px 0 20px;
+}
+
+h1 {
+  font-size: clamp(36px, 6vw, 60px);
+  line-height: 1.2;
+  margin: 12px 0;
+}
+
+.flower {
+  color: #C58F7A;
+}
+
+.greeting {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.subtitle {
+  color: var(--muted);
+}
+
+p {
+  font-size: 17px;
+}
+
+a {
+  color: var(--muted);
+  text-underline-offset: 5px;
+}
+
+a:hover {
+  color: #B87D68;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+  margin: 24px 0;
+}
+
+.quote {
+  background: #F5EBDD;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  font-style: italic;
+  color: var(--muted);
+}
+
+section {
+  margin-top: 45px;
+}
+
+h2 {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid #DFD2C3;
+  padding-bottom: 12px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.tag {
+  background: #F3E6DB;
+  padding: 6px 15px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.tag:nth-child(3n+2) {
+  background: #E7EBDF;
+}
+
+.tag:nth-child(3n) {
+  background: #F4E9D0;
+}
+
+.project {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 25px 0;
+  border-bottom: 1px solid #E9DFD3;
+}
+
+.project-icon {
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #F2E4DB;
+}
+
+.project-icon svg {
+  width: 75%;
+}
+
+.project:nth-of-type(2) .project-icon {
+  background: #E7EBDF;
+}
+
+.project:nth-of-type(3) .project-icon {
+  background: #F4E9D0;
+}
+
+.project-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.project h3 {
+  font-size: 23px;
+  line-height: 1.4;
+  margin: 5px 0;
+}
+
+.project p {
+  margin: 5px 0;
+}
+
+.number {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border: 1px solid #DFD2C3;
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.project-link:hover {
+  background: #F3E6DB;
+  color: var(--brown);
+}
+
+.pending {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.pending:hover {
+  background: transparent;
+  color: var(--muted);
+}
+
+.project-status {
+  font-size: 12px !important;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 8px !important;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.contact-label {
+  color: var(--muted);
+  min-width: 65px;
+}
+
+.copy-button {
+  padding: 4px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  background: #F3E6DB;
+}
+
+.copy-button:hover {
+  background: #E7EBDF;
+}
+
+.copy-status {
+  font-size: 12px;
+  color: #71805D;
+}
+
+footer {
+  margin-top: 65px;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid #DFD2C3;
+  padding: 30px 0;
+}
+
+footer p {
+  font-size: 14px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 25px 20px;
+  }
+
+  header {
+    padding-top: 35px;
+  }
+
+  .project {
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .project-icon {
+    width: 75px;
+    height: 75px;
+  }
+
+  .project h3 {
+    font-size: 19px;
+  }
+
+  .project-link {
+    font-size: 12px;
+    padding: 4px 9px;
+  }
+
+  .contact-row {
+    overflow-wrap: anywhere;
+  }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<!-- Navigation -->
+
+<nav>
+  <span data-en="✿ A little corner of my world"
+        data-zh="✿ 属于我的小小世界">
+    ✿ A little corner of my world
+  </span>
+
+  <div>
+    <button id="en" class="active"
+            onclick="setLanguage('en')">
+      English
+    </button>
+
+    <button id="zh"
+            onclick="setLanguage('zh')">
+      中文
+    </button>
+  </div>
+</nav>
+
+
+<!-- Personal Introduction -->
+
+<header>
+
+  <div class="greeting"
+       data-en="Hello, nice to meet you!"
+       data-zh="你好，很高兴认识你！">
+    Hello, nice to meet you!
+  </div>
+
+  <h1>
+    Aigeremu Jiaerken
+    <span class="flower">✿</span>
+  </h1>
+
+  <div class="subtitle"
+       data-en="Data Science Student · Curious Mind · Lifelong Learner"
+       data-zh="数据科学学生 · 保持好奇 · 终身学习者">
+    Data Science Student · Curious Mind · Lifelong Learner
+  </div>
+
+  <p data-en="I am a Data Science student at SDU University, expecting to graduate in 2028. I enjoy exploring data, learning new things, and discovering how statistics and technology can help us better understand people and the world around us."
+     data-zh="我目前就读于 SDU University 的数据科学专业，预计于2028年毕业。我喜欢探索数据、学习新知识，并研究如何通过统计学和技术更好地理解人们以及我们生活的世界。">
+    I am a Data Science student at SDU University, expecting to graduate in 2028. I enjoy exploring data, learning new things, and discovering how statistics and technology can help us better understand people and the world around us.
+  </p>
+
+  <div class="links">
+
+    <a href="https://github.com/aigeremujiarken-hash"
+       target="_blank"
+       rel="noopener noreferrer">
+      GitHub
+    </a>
+
+    <a href="mailto:aigeremujiarken@gmail.com"
+       data-en="Email"
+       data-zh="电子邮箱">
+      Email
+    </a>
+
+    <span class="project-link pending"
+          aria-disabled="true"
+          data-en="CV / Resume (Coming soon)"
+          data-zh="个人简历（待上传）">
+      CV / Resume (Coming soon)
+    </span>
+
+    <a href="#contact"
+       data-en="WeChat"
+       data-zh="微信">
+      WeChat
+    </a>
+
+  </div>
+
+</header>
+
+
+<!-- Personal Quote -->
+
+<div class="quote"
+     data-en="Behind every number, there is a story. ♡"
+     data-zh="每一个数字背后，都有一个故事。♡">
+  Behind every number, there is a story. ♡
+</div>
+
+
+<!-- Technical Skills -->
+
+<section>
+
+  <h2 data-en="✳ Technical Skills"
+      data-zh="✳ 专业技能">
+    ✳ Technical Skills
+  </h2>
+
+  <div class="tags">
+
+    <span class="tag">Python</span>
+
+    <span class="tag">R</span>
+
+    <span class="tag">SQL</span>
+
+    <span class="tag">pandas</span>
+
+    <span class="tag">NumPy</span>
+
+    <span class="tag"
+          data-en="Data Analysis"
+          data-zh="数据分析">
+      Data Analysis
+    </span>
+
+    <span class="tag"
+          data-en="Regression Analysis"
+          data-zh="回归分析">
+      Regression Analysis
+    </span>
+
+    <span class="tag"
+          data-en="Bayesian Statistics"
+          data-zh="贝叶斯统计">
+      Bayesian Statistics
+    </span>
+
+    <span class="tag"
+          data-en="Machine Learning"
+          data-zh="机器学习">
+      Machine Learning
+    </span>
+
+    <span class="tag"
+          data-en="Data Visualization"
+          data-zh="数据可视化">
+      Data Visualization
+    </span>
+
+  </div>
+
+</section>
+
+
+<!-- Selected Projects -->
+
+<section>
+
+  <h2 data-en="✿ Selected Projects"
+      data-zh="✿ 精选研究项目">
+    ✿ Selected Projects
+  </h2>
+
+
+  <!-- Project 1: Bayesian Statistics -->
+
+  <article class="project">
+
+    <div class="project-icon">
+
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+
+        <path d="M10 15 V85 H95"
+              fill="none"
+              stroke="#A69B8E"/>
+
+        <path d="M12 84 C25 84 25 25 42 25 S60 84 78 84"
+              fill="#E5BAA455"
+              stroke="#B88775"
+              stroke-width="2"/>
+
+        <path d="M30 84 C45 84 45 18 63 18 S80 84 95 84"
+              fill="none"
+              stroke="#859475"
+              stroke-width="2"/>
+
+      </svg>
+
+    </div>
+
+    <div class="project-content">
+
+      <div class="number">01 / 2026</div>
+
+      <h3 data-en="Bayesian Analysis of ISTDP Treatment Effectiveness"
+          data-zh="基于贝叶斯统计的 ISTDP 治疗效果研究">
+        Bayesian Analysis of ISTDP Treatment Effectiveness
+      </h3>
+
+      <p data-en="Investigating the effectiveness of ISTDP treatment using Bayesian statistical methods."
+         data-zh="运用贝叶斯统计方法研究 ISTDP 的治疗效果。">
+        Investigating the effectiveness of ISTDP treatment using Bayesian statistical methods.
+      </p>
+
+      <div class="project-links" id="project1-links">
+
+        <span class="project-link pending"
+              aria-disabled="true"
+              data-en="View Project"
+              data-zh="查看项目">
+          View Project
+        </span>
+
+        <span class="project-link pending"
+              aria-disabled="true">
+          GitHub
+        </span>
+
+        <span class="project-link pending"
+              aria-disabled="true"
+              data-en="Presentation"
+              data-zh="演示文稿">
+          Presentation
+        </span>
+
+        <span class="project-link pending"
+              aria-disabled="true"
+              data-en="Report"
+              data-zh="研究报告">
+          Report
+        </span>
+
+      </div>
+
+      <p class="project-status"
+         data-en="Project materials coming soon."
+         data-zh="项目资料即将上传。">
+        Project materials coming soon.
+      </p>
+
+    </div>
+
+  </article>
+
+
+  <!-- Project 2: MangaDex -->
+
+  <article class="project">
+
+    <div class="project-icon">
+
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+
+        <path d="M10 15 V85 H95"
+              fill="none"
+              stroke="#A69B8E"/>
+
+        <g fill="#91A183">
+          <rect x="18" y="58" width="12" height="27" rx="2"/>
+          <rect x="36" y="40" width="12" height="45" rx="2"/>
+          <rect x="54" y="48" width="12" height="37" rx="2"/>
+          <rect x="72" y="22" width="12" height="63" rx="2"/>
+        </g>
+
+      </svg>
+
+    </div>
+
+    <div class="project-content">
+
+      <div class="number">02 / 2026</div>
+
+      <h3 data-en="MangaDex Data Analysis"
+          data-zh="MangaDex 漫画数据分析">
+        MangaDex Data Analysis
+      </h3>
+
+      <p data-en="Exploring and analyzing manga data from MangaDex."
+         data-zh="探索并分析来自 MangaDex 的漫画数据。">
+        Exploring and analyzing manga data from MangaDex.
+      </p>
+
+      <div class="project-links" id="project2-links">
+
+        <span class="project-link pending"
+              aria-disabled="true"
+              data-en="View Project"
+              data-zh="查看项目">
+          View Project
+        </span>
+
+        <span class="project-link pending"
+              aria-disabled="true">
+          GitHub
+        </span>
+
+        <span class="project-link pending"
+              aria-disabled="true"
+              data-en="Presentation"
+              data-zh="演示文稿">
+          Presentation
+        </span>
+
+        <span class="project-link pending"
+              aria-disabled="true"
+              data-en="Report"
+              data-zh="研究报告">
+          Report
+        </span>
+
+      </div>
+
+      <p class="project-status"
+         data-en="Project materials coming soon."
+         data-zh="项目资料即将上传。">
+        Project materials coming soon.
+      </p>
+
+    </div>
+
+  </article>
+
+
+  <!-- Project 3: Modern Regression Analysis -->
+
+  <article class="project">
+
+    <div class="project-icon">
+
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+
+        <path d="M10 15 V85 H95"
+              fill="none"
+              stroke="#A69B8E"/>
+
+        <path d="M18 76 L88 22"
+              stroke="#BD9B61"
+              stroke-width="2"/>
+
+        <g fill="#B59665">
+          <circle cx="23" cy="70" r="3"/>
+          <circle cx="34" cy="65" r="3"/>
+          <circle cx="43" cy="49" r="3"/>
+          <circle cx="55" cy="55" r="3"/>
+          <circle cx="65" cy="36" r="3"/>
+          <circle cx="78" cy="29" r="3"/>
+        </g>
+
+      </svg>
+
+    </div>
+
+    <div class="project-content">
+
+      <div class="number">03 / 2026</div>
+
+      <h3 data-en="Regression Analysis of Cognitive Decline in Older Adults"
+          data-zh="基于回归分析的老年人认知能力下降研究">
+        Regression Analysis of Cognitive Decline in Older Adults
+      </h3>
+
+      <p data-en="Using regression methods to investigate factors associated with cognitive decline in older adults."
+         data-zh="运用回归分析方法研究与老年人认知能力下降相关的因素。">
+        Using regression methods to investigate factors associated with cognitive decline in older adults.
+      </p>
+
+      <div class="project-links" id="project3-links">
+
+        <span class="project-link pending"
+              aria-disabled="true"
+              data-en="View Project"
+              data-zh="查看项目">
+          View Project
+        </span>
+
+        <span class="project-link pending"
+              aria-disabled="true">
+          GitHub
+        </span>
+
+        <span class="project-link pending"
+              aria-disabled="true"
+              data-en="Presentation"
+              data-zh="演示文稿">
+          Presentation
+        </span>
+
+        <span class="project-link pending"
+              aria-disabled="true"
+              data-en="Report"
+              data-zh="研究报告">
+          Report
+        </span>
+
+      </div>
+
+      <p class="project-status"
+         data-en="Project materials coming soon."
+         data-zh="项目资料即将上传。">
+        Project materials coming soon.
+      </p>
+
+    </div>
+
+  </article>
+
+</section>
+
+
+<!-- Work Experience -->
+
+<section>
+
+  <h2 data-en="✿ Experience"
+      data-zh="✿ 工作经历">
+    ✿ Experience
+  </h2>
+
+  <h3 data-en="Translation Experience"
+      data-zh="翻译工作经历">
+    Translation Experience
+  </h3>
+
+  <p data-en="I have experience in translation-related work, which has helped me develop my communication skills, attention to detail, and cross-cultural understanding."
+     data-zh="我有翻译相关的工作经历，这些经历帮助我培养了沟通能力、对细节的关注以及跨文化理解能力。">
+    I have experience in translation-related work, which has helped me develop my communication skills, attention to detail, and cross-cultural understanding.
+  </p>
+
+</section>
+
+
+<!-- Languages -->
+
+<section>
+
+  <h2 data-en="✳ Languages"
+      data-zh="✳ 语言能力">
+    ✳ Languages
+  </h2>
+
+  <div class="tags">
+
+    <span class="tag">Chinese · 中文</span>
+
+    <span class="tag">Kazakh · Қазақша</span>
+
+    <span class="tag">English</span>
+
+  </div>
+
+</section>
+
+
+<!-- Contact Information -->
+
+<section id="contact">
+
+  <h2 data-en="♡ Contact"
+      data-zh="♡ 联系我">
+    ♡ Contact
+  </h2>
+
+  <div class="contact-row">
+
+    <span class="contact-label"
+          data-en="Email"
+          data-zh="邮箱">
+      Email
+    </span>
+
+    <a href="mailto:aigeremujiarken@gmail.com">
+      aigeremujiarken@gmail.com
+    </a>
+
+  </div>
+
+  <div class="contact-row">
+
+    <span class="contact-label"
+          data-en="GitHub"
+          data-zh="GitHub">
+      GitHub
+    </span>
+
+    <a href="https://github.com/aigeremujiarken-hash"
+       target="_blank"
+       rel="noopener noreferrer">
+      aigeremujiarken-hash
+    </a>
+
+  </div>
+
+  <div class="contact-row">
+
+    <span class="contact-label"
+          data-en="WeChat"
+          data-zh="微信">
+      WeChat
+    </span>
+
+    <span id="wechat-id">ayo11112266</span>
+
+    <button class="copy-button"
+            onclick="copyWeChat()"
+            data-en="Copy"
+            data-zh="复制">
+      Copy
+    </button>
+
+    <span id="copy-status"
+          class="copy-status"
+          role="status"
+          aria-live="polite">
+    </span>
+
+  </div>
+
+</section>
+
+
+<!-- Footer -->
+
+<footer>
+
+  <div class="flower" style="font-size:26px">
+    ♡
+  </div>
+
+  <p data-en="Made with curiosity, care, and a love for learning."
+     data-zh="带着好奇心、热爱与认真，不断学习。">
+    Made with curiosity, care, and a love for learning.
+  </p>
+
+  <p>© 2026 Aigeremu Jiaerken</p>
+
+</footer>
+
+</main>
+
+
+<script>
+
+let currentLanguage = 'en';
+
+function setLanguage(lang) {
+
+  currentLanguage = lang;
+
+  document.documentElement.lang =
+    lang === 'zh' ? 'zh-CN' : 'en';
+
+  document.querySelectorAll('[data-en][data-zh]')
+    .forEach(element => {
+      element.textContent = element.dataset[lang];
+    });
+
+  document.getElementById('en')
+    .classList.toggle('active', lang === 'en');
+
+  document.getElementById('zh')
+    .classList.toggle('active', lang === 'zh');
+
+  document.getElementById('en')
+    .setAttribute('aria-pressed', lang === 'en');
+
+  document.getElementById('zh')
+    .setAttribute('aria-pressed', lang === 'zh');
+
+  document.getElementById('copy-status')
+    .textContent = '';
+
+  try {
+    localStorage.setItem('portfolioLanguage', lang);
+  } catch (error) {}
+
+}
+
+
+async function copyWeChat() {
+
+  const wechatId =
+    document.getElementById('wechat-id').textContent.trim();
+
+  const status =
+    document.getElementById('copy-status');
+
+  try {
+
+    await navigator.clipboard.writeText(wechatId);
+
+    status.textContent =
+      currentLanguage === 'zh'
+      ? '已复制 ✓'
+      : 'Copied ✓';
+
+  } catch (error) {
+
+    status.textContent =
+      currentLanguage === 'zh'
+      ? '请手动复制微信号'
+      : 'Please copy the WeChat ID manually.';
+
+  }
+
+}
+
+
+try {
+
+  setLanguage(
+    localStorage.getItem('portfolioLanguage') === 'zh'
+    ? 'zh'
+    : 'en'
+  );
+
+} catch (error) {
+
+  setLanguage('en');
+
+}
+
+</script>
+
+</body>
+</html>
+
