@@ -1,1 +1,832 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISTDP Bayesian Analysis | Aigeremu Jiaerken</title>
+
+<style>
+:root {
+    --cream: #FFFCF6;
+    --peach: #E5BAA4;
+    --sage: #A3B18A;
+    --almond: #E6D2A6;
+    --brown: #3B3029;
+    --muted: #807268;
+    --border: #E8DED2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--brown);
+    font-family: Georgia, "Noto Serif SC", serif;
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 1080px;
+    margin: auto;
+    padding: 28px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0 30px;
+}
+
+a {
+    color: var(--brown);
+    text-decoration: none;
+}
+
+.back:hover {
+    text-decoration: underline;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.language {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 6px 18px;
+    color: var(--brown);
+}
+
+.hero {
+    background: #F5E6DA;
+    border-radius: 30px;
+    padding: 55px 45px;
+    text-align: center;
+}
+
+.flower {
+    color: #A47761;
+    font-size: 32px;
+}
+
+.eyebrow {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 49px);
+    line-height: 1.25;
+    font-weight: normal;
+    margin: 20px 0;
+}
+
+h2 {
+    font-size: 28px;
+    font-weight: normal;
+    margin: 0 0 20px;
+}
+
+h3 {
+    font-size: 19px;
+    font-weight: normal;
+}
+
+.hero p {
+    max-width: 730px;
+    margin: 20px auto;
+}
+
+.links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.btn {
+    padding: 10px 22px;
+    border: 1px solid var(--brown);
+    border-radius: 25px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: var(--brown);
+    color: white;
+}
+
+.btn.primary {
+    background: var(--brown);
+    color: white;
+}
+
+section {
+    margin: 55px 0;
+}
+
+.section-number {
+    color: #A47761;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.panel {
+    border: 1px solid var(--border);
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 28px;
+}
+
+.question {
+    background: #EDF0E5;
+    border-left: 4px solid var(--sage);
+    padding: 24px;
+    border-radius: 0 18px 18px 0;
+    font-size: 21px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.stat {
+    background: #F6EFE5;
+    padding: 22px 10px;
+    text-align: center;
+    border-radius: 18px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 32px;
+    font-weight: normal;
+}
+
+.stat span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag {
+    padding: 7px 16px;
+    border-radius: 30px;
+    background: #EDF0E5;
+    font-size: 14px;
+}
+
+.methods {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.method {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+.method h3 {
+    margin-top: 0;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+figure {
+    margin: 0;
+    padding: 18px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+figure img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+}
+
+figcaption {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.result {
+    background: #EDF0E5;
+    padding: 32px;
+    border-radius: 24px;
+}
+
+.result-number {
+    font-size: 48px;
+    line-height: 1.3;
+    margin: 10px 0;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin: 20px 0;
+}
+
+th, td {
+    text-align: left;
+    padding: 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: #F4E7DA;
+    font-weight: normal;
+}
+
+.contribution {
+    background: #F5E6DA;
+    border-radius: 24px;
+    padding: 32px;
+}
+
+li {
+    margin: 8px 0;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 30px 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+body.en [lang="zh"] {
+    display: none !important;
+}
+
+body.zh [lang="en"] {
+    display: none !important;
+}
+
+@media (max-width: 650px) {
+    .container {
+        padding: 18px;
+    }
+
+    .hero {
+        padding: 35px 20px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .methods, .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    figure img {
+        height: auto;
+    }
+
+    .panel, .contribution, .result {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body class="en">
+
+<div class="container">
+
+<nav>
+    <a class="back" href="index.html">
+        <span lang="en">← Back to Portfolio</span>
+        <span lang="zh">← 返回个人主页</span>
+    </a>
+
+    <button class="language" onclick="toggleLanguage()">
+        EN / 中文
+    </button>
+</nav>
+
+<header class="hero">
+
+    <div class="flower">❀</div>
+
+    <div class="eyebrow">
+        Academic Project · Bayesian Statistics · 2026
+    </div>
+
+    <h1 lang="en">
+        Bayesian Analysis of ISTDP Treatment Effectiveness
+    </h1>
+
+    <h1 lang="zh">
+        基于贝叶斯统计的 ISTDP 治疗效果研究
+    </h1>
+
+    <p lang="en">
+        Investigating the effectiveness of Intensive Short-Term
+        Dynamic Psychotherapy in reducing negative affect among
+        patients with treatment-resistant depression.
+    </p>
+
+    <p lang="zh">
+        使用贝叶斯统计方法研究短期强化动力心理治疗
+        对难治性抑郁症患者负性情绪的改善效果。
+    </p>
+
+    <div class="links">
+        <a class="btn primary"
+           href="https://github.com/aigeremujiarken-hash/-ISTDP-Bayesian-Analysis"
+           target="_blank" rel="noopener">GitHub ↗</a>
+
+        <a class="btn"
+           href="https://github.com/aigeremujiarken-hash/-ISTDP-Bayesian-Analysis/blob/main/ISTDP_Presentation_v16.pdf"
+           target="_blank" rel="noopener">Presentation ↗</a>
+
+        <a class="btn"
+           href="https://github.com/aigeremujiarken-hash/-ISTDP-Bayesian-Analysis/blob/main/Report.pdf"
+           target="_blank" rel="noopener">Report ↗</a>
+    </div>
+
+</header>
+
+<section>
+    <div class="section-number">01 / OVERVIEW</div>
+
+    <h2 lang="en">Project Overview</h2>
+    <h2 lang="zh">项目介绍</h2>
+
+    <p lang="en">
+        This academic group project was completed for SDS 207 —
+        Bayesian Statistics at SDU University. We applied Bayesian
+        statistical methods to estimate the treatment effect,
+        quantify uncertainty, and investigate the influence of
+        prior assumptions and missing data.
+    </p>
+
+    <p lang="zh">
+        本项目是 SDU University 的 SDS 207 贝叶斯统计课程小组项目。
+        我们使用贝叶斯统计方法估计治疗效果、量化不确定性，
+        并研究不同先验假设和缺失数据对研究结论的影响。
+    </p>
+
+    <div class="panel">
+        <strong>Course:</strong> SDS 207 — Bayesian Statistics<br>
+        <strong>Project Type:</strong> Academic Group Project<br>
+        <strong>Group:</strong> 03<br>
+        <strong>Team:</strong> Aigeremu, Lailya, Zhanar, Alpamys, Rustem
+    </div>
+</section>
+
+<section>
+    <div class="section-number">02 / RESEARCH QUESTION</div>
+
+    <h2 lang="en">Research Question</h2>
+    <h2 lang="zh">研究问题</h2>
+
+    <div class="question">
+        <span lang="en">
+            How likely is ISTDP to reduce negative affect more
+            than waitlist control?
+        </span>
+
+        <span lang="zh">
+            与等待名单对照组相比，ISTDP 更有效地降低负性情绪的概率有多大？
+        </span>
+    </div>
+</section>
+
+<section>
+    <div class="section-number">03 / DATASET</div>
+
+    <h2 lang="en">Understanding the Data</h2>
+    <h2 lang="zh">数据介绍</h2>
+
+    <div class="stats">
+        <div class="stat">
+            <strong>86</strong>
+            <span lang="en">Participants</span>
+            <span lang="zh">参与者</span>
+        </div>
+
+        <div class="stat">
+            <strong>43</strong>
+            <span lang="en">ISTDP Group</span>
+            <span lang="zh">治疗组</span>
+        </div>
+
+        <div class="stat">
+            <strong>43</strong>
+            <span lang="en">Control Group</span>
+            <span lang="zh">对照组</span>
+        </div>
+
+        <div class="stat">
+            <strong>11</strong>
+            <span lang="en">Missing Outcomes</span>
+            <span lang="zh">缺失结果</span>
+        </div>
+    </div>
+
+    <p lang="en">
+        The outcome variable is the PANAS-NA score, measured
+        at baseline and after treatment. A total of 75 participants
+        had complete measurements. A negative change in PANAS-NA
+        indicates improvement.
+    </p>
+
+    <p lang="zh">
+        研究的结果变量为 PANAS-NA 评分，包括治疗前和治疗后两次测量。
+        共有 75 名参与者拥有完整数据。PANAS-NA 的变化值为负数，
+        表示负性情绪有所改善。
+    </p>
+</section>
+
+<section>
+    <div class="section-number">04 / METHODOLOGY</div>
+
+    <h2 lang="en">Research Methodology</h2>
+    <h2 lang="zh">研究方法</h2>
+
+    <div class="methods">
+
+        <div class="method">
+            <h3>01. Exploratory Data Analysis</h3>
+            <p lang="en">
+                Explore score changes, group differences,
+                and missing outcome patterns.
+            </p>
+            <p lang="zh">
+                探索评分变化、组间差异以及缺失数据的分布。
+            </p>
+        </div>
+
+        <div class="method">
+            <h3>02. Bayesian Modeling</h3>
+            <p lang="en">
+                Apply a Normal-Normal conjugate model to
+                estimate posterior treatment effects.
+            </p>
+            <p lang="zh">
+                使用正态—正态共轭模型估计治疗效果的后验分布。
+            </p>
+        </div>
+
+        <div class="method">
+            <h3>03. Prior Sensitivity</h3>
+            <p lang="en">
+                Compare weakly informative, literature-based,
+                and skeptical prior assumptions.
+            </p>
+            <p lang="zh">
+                比较弱信息先验、基于文献的先验和怀疑性先验。
+            </p>
+        </div>
+
+        <div class="method">
+            <h3>04. Missing Data Analysis</h3>
+            <p lang="en">
+                Compare complete-case analysis, MAR regression
+                analysis, and MNAR sensitivity scenarios.
+            </p>
+            <p lang="zh">
+                比较完整案例分析、MAR 回归分析及 MNAR 敏感性分析。
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <div class="section-number">05 / VISUALIZATIONS</div>
+
+    <h2 lang="en">Data & Visualizations</h2>
+    <h2 lang="zh">数据与可视化</h2>
+
+    <div class="gallery">
+
+        <figure>
+            <a href="https://raw.githubusercontent.com/aigeremujiarken-hash/-ISTDP-Bayesian-Analysis/main/Rplot01.png"
+               target="_blank" rel="noopener">
+                <img src="https://raw.githubusercontent.com/aigeremujiarken-hash/-ISTDP-Bayesian-Analysis/main/Rplot01.png"
+                     alt="PANAS-NA trajectory">
+            </a>
+            <figcaption>
+                <span lang="en">PANAS-NA Trajectory</span>
+                <span lang="zh">PANAS-NA 评分变化趋势</span>
+            </figcaption>
+        </figure>
+
+        <figure>
+            <a href="https://raw.githubusercontent.com/aigeremujiarken-hash/-ISTDP-Bayesian-Analysis/main/Rplot04.png"
+               target="_blank" rel="noopener">
+                <img src="https://raw.githubusercontent.com/aigeremujiarken-hash/-ISTDP-Bayesian-Analysis/main/Rplot04.png"
+                     alt="Baseline scores by completion status">
+            </a>
+            <figcaption>
+                <span lang="en">Baseline Scores by Completion Status</span>
+                <span lang="zh">不同完成状态的基线评分</span>
+            </figcaption>
+        </figure>
+
+        <figure>
+            <a href="https://raw.githubusercontent.com/aigeremujiarken-hash/-ISTDP-Bayesian-Analysis/main/Rplot02.png"
+               target="_blank" rel="noopener">
+                <img src="https://raw.githubusercontent.com/aigeremujiarken-hash/-ISTDP-Bayesian-Analysis/main/Rplot02.png"
+                     alt="Prior likelihood and posterior distributions">
+            </a>
+            <figcaption>
+                <span lang="en">Prior, Likelihood and Posterior</span>
+                <span lang="zh">先验、似然与后验分布</span>
+            </figcaption>
+        </figure>
+
+        <figure>
+            <a href="https://raw.githubusercontent.com/aigeremujiarken-hash/-ISTDP-Bayesian-Analysis/main/Rplot03.png"
+               target="_blank" rel="noopener">
+                <img src="https://raw.githubusercontent.com/aigeremujiarken-hash/-ISTDP-Bayesian-Analysis/main/Rplot03.png"
+                     alt="Prior sensitivity analysis">
+            </a>
+            <figcaption>
+                <span lang="en">Prior Sensitivity Analysis</span>
+                <span lang="zh">先验敏感性分析</span>
+            </figcaption>
+        </figure>
+
+    </div>
+</section>
+
+<section>
+    <div class="section-number">06 / FINDINGS</div>
+
+    <h2 lang="en">Key Findings</h2>
+    <h2 lang="zh">主要研究结果</h2>
+
+    <div class="result">
+
+        <div lang="en">
+            Posterior treatment effect under the literature-based
+            prior using complete cases
+        </div>
+
+        <div lang="zh">
+            基于文献先验与完整案例分析的后验治疗效应
+        </div>
+
+        <div class="result-number">−12.172</div>
+
+        <div>95% Credible Interval: [−14.987, −9.356]</div>
+
+        <p lang="en">
+            The posterior probability that ISTDP reduces negative
+            affect more than waitlist control is greater than 99.9999%.
+        </p>
+
+        <p lang="zh">
+            ISTDP 比等待名单对照组更有效地降低负性情绪的后验概率
+            大于 99.9999%。
+        </p>
+
+    </div>
+
+    <h3 lang="en">Missing Data Sensitivity Analysis</h3>
+    <h3 lang="zh">缺失数据敏感性分析</h3>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Posterior Mean</th>
+                    <th>95% Credible Interval</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Complete-Case Analysis</td>
+                    <td>−12.172</td>
+                    <td>[−14.987, −9.356]</td>
+                </tr>
+                <tr>
+                    <td>MAR</td>
+                    <td>−12.515</td>
+                    <td>[−14.860, −10.170]</td>
+                </tr>
+                <tr>
+                    <td>MNAR — Zero Change</td>
+                    <td>−10.258</td>
+                    <td>[−13.049, −7.467]</td>
+                </tr>
+                <tr>
+                    <td>MNAR — +5 Worsening</td>
+                    <td>−9.598</td>
+                    <td>[−12.611, −6.585]</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p lang="en">
+        The estimated treatment advantage remains consistent
+        across the examined missing-data scenarios. However,
+        the magnitude of the treatment effect is sensitive to
+        strong skeptical prior assumptions.
+    </p>
+
+    <p lang="zh">
+        在所研究的缺失数据情景下，治疗优势的方向保持一致。
+        但治疗效果的大小受到强怀疑性先验假设的影响。
+    </p>
+</section>
+
+<section>
+    <div class="section-number">07 / PERSONAL CONTRIBUTION</div>
+
+    <h2 lang="en">My Contribution</h2>
+    <h2 lang="zh">我的个人贡献</h2>
+
+    <div class="contribution">
+
+        <div class="flower">♡</div>
+
+        <h3>Missing at Random (MAR) Analysis</h3>
+
+        <div lang="en">
+            <p>
+                My main contribution to this project was the
+                Missing at Random (MAR) analysis.
+            </p>
+
+            <ul>
+                <li>Worked on group-specific regression models.</li>
+                <li>Estimated mean changes in PANAS-NA scores.</li>
+                <li>Calculated sampling variances and standard errors.</li>
+                <li>Constructed the corresponding likelihood distributions.</li>
+                <li>Contributed to the group presentation, including
+                    methodology, mathematical formulas, and research results.</li>
+            </ul>
+
+            <p>
+                We divided the analytical tasks among group members,
+                discussed the results together, and combined our
+                work into the final presentation.
+            </p>
+        </div>
+
+        <div lang="zh">
+            <p>
+                我在本项目中主要负责 MAR（随机缺失）分析。
+            </p>
+
+            <ul>
+                <li>参与建立不同组别的回归模型。</li>
+                <li>估计 PANAS-NA 评分的平均变化值。</li>
+                <li>计算抽样方差和标准误。</li>
+                <li>构建相应的似然分布。</li>
+                <li>参与小组演示文稿制作，包括研究方法、
+                    数学公式和研究结果的整理。</li>
+            </ul>
+
+            <p>
+                小组成员分别负责不同的分析任务，共同讨论研究结果，
+                并将各自的工作整合到最终的演示文稿中。
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <div class="section-number">08 / SKILLS</div>
+
+    <h2 lang="en">Tools & Skills</h2>
+    <h2 lang="zh">工具与专业技能</h2>
+
+    <div class="tags">
+        <span class="tag">R</span>
+        <span class="tag">RStudio</span>
+        <span class="tag">Bayesian Statistics</span>
+        <span class="tag">Statistical Modeling</span>
+        <span class="tag">Regression Analysis</span>
+        <span class="tag">Data Visualization</span>
+        <span class="tag">Missing Data Analysis</span>
+        <span class="tag">Sensitivity Analysis</span>
+    </div>
+</section>
+
+<section>
+    <div class="section-number">09 / PROJECT RESOURCES</div>
+
+    <h2 lang="en">Explore the Full Project</h2>
+    <h2 lang="zh">查看完整项目</h2>
+
+    <div class="panel">
+
+        <p lang="en">
+            The complete statistical analysis, mathematical
+            details, and research materials are available
+            through the following links.
+        </p>
+
+        <p lang="zh">
+            完整的统计分析、数学推导及研究资料可以通过以下链接查看。
+        </p>
+
+        <div class="links">
+            <a class="btn"
+               href="https://github.com/aigeremujiarken-hash/-ISTDP-Bayesian-Analysis/blob/main/Group03_Analysis.R"
+               target="_blank" rel="noopener">R Code ↗</a>
+
+            <a class="btn"
+               href="https://github.com/aigeremujiarken-hash/-ISTDP-Bayesian-Analysis/blob/main/ISTDP_Presentation_v16.pdf"
+               target="_blank" rel="noopener">Presentation ↗</a>
+
+            <a class="btn"
+               href="https://github.com/aigeremujiarken-hash/-ISTDP-Bayesian-Analysis/blob/main/Report.pdf"
+               target="_blank" rel="noopener">Individual Report ↗</a>
+
+            <a class="btn"
+               href="https://github.com/aigeremujiarken-hash/-ISTDP-Bayesian-Analysis"
+               target="_blank" rel="noopener">Full Repository ↗</a>
+        </div>
+
+        <p class="note" lang="en">
+            Participant-level data are not included in the
+            public repository to protect participant privacy.
+        </p>
+
+        <p class="note" lang="zh">
+            为保护参与者隐私，公开仓库不包含参与者个人层面的原始数据。
+        </p>
+
+    </div>
+</section>
+
+<footer>
+    <div class="flower">❀</div>
+    <p>Behind every number, there is a story. ♡</p>
+    <p>Aigeremu Jiaerken · Data Science · SDU University</p>
+    <a href="index.html">← Portfolio</a>
+</footer>
+
+</div>
+
+<script>
+function setLanguage(language) {
+    document.body.className = language;
+    document.documentElement.lang =
+        language === "zh" ? "zh-CN" : "en";
+
+    localStorage.setItem("language", language);
+}
+
+function toggleLanguage() {
+    const current = document.body.className;
+    setLanguage(current === "en" ? "zh" : "en");
+}
+
+const savedLanguage = localStorage.getItem("language");
+setLanguage(savedLanguage === "zh" ? "zh" : "en");
+</script>
+
+</body>
+</html>
+
