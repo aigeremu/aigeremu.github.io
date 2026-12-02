@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MangaDex Data Analysis | Portfolio</title>
+
+<style>
+:root {
+    --cream: #FFFCF6;
+    --peach: #E5BAA4;
+    --sage: #A3B18A;
+    --almond: #E6D2A6;
+    --brown: #3B3029;
+    --muted: #82746A;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--brown);
+    font-family: Georgia, "Noto Serif SC", serif;
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 30px 25px 60px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 45px;
+}
+
+a {
+    color: var(--brown);
+    text-decoration: none;
+}
+
+.back {
+    font-size: 15px;
+}
+
+.back:hover {
+    color: #AD7860;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: 1px solid var(--peach);
+    border-radius: 25px;
+    padding: 8px 18px;
+    background: transparent;
+    color: var(--brown);
+}
+
+.hero {
+    text-align: center;
+    background: #F6E8DE;
+    border-radius: 28px;
+    padding: 55px 25px;
+    margin-bottom: 35px;
+}
+
+.flower {
+    color: #B98570;
+    font-size: 30px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.3;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+h2 {
+    font-size: 26px;
+    font-weight: normal;
+    margin: 0 0 18px;
+}
+
+h3 {
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.subtitle {
+    max-width: 700px;
+    margin: 15px auto 25px;
+    color: var(--muted);
+}
+
+.links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.link {
+    display: inline-block;
+    border: 1px solid #D5B39E;
+    border-radius: 24px;
+    padding: 9px 22px;
+    background: var(--cream);
+    transition: 0.2s;
+}
+
+.link:hover {
+    background: var(--peach);
+}
+
+.section {
+    background: #FFFFFF;
+    border: 1px solid #EFE4D8;
+    border-radius: 22px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.stat {
+    text-align: center;
+    padding: 24px 12px;
+    border-radius: 18px;
+    background: #F2E5DB;
+}
+
+.stat:nth-child(2) {
+    background: #E9EDDF;
+}
+
+.stat:nth-child(3) {
+    background: #F3EAD5;
+}
+
+.number {
+    font-size: 34px;
+    line-height: 1.3;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.method {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 22px;
+    border-left: 4px solid var(--sage);
+}
+
+.method p {
+    margin: 0;
+    font-size: 15px;
+}
+
+.method:nth-child(even) {
+    border-left-color: var(--peach);
+}
+
+.finding {
+    padding: 16px 0;
+    border-bottom: 1px solid #EFE4D8;
+}
+
+.finding:last-child {
+    border-bottom: none;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag {
+    background: #E9EDDF;
+    border-radius: 20px;
+    padding: 6px 15px;
+    font-size: 14px;
+}
+
+.contribution {
+    background: #F6E8DE;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+[lang="zh"] {
+    display: none;
+}
+
+body.chinese [lang="en"] {
+    display: none;
+}
+
+body.chinese [lang="zh"] {
+    display: revert;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 20px 15px;
+    }
+
+    .hero {
+        padding: 35px 15px;
+    }
+
+    .section {
+        padding: 22px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .number {
+        font-size: 25px;
+    }
+
+    .stat-label {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<nav>
+    <a class="back" href="index.html">
+        <span lang="en">← Back to Portfolio</span>
+        <span lang="zh">← 返回个人主页</span>
+    </a>
+    <button onclick="toggleLanguage()" id="languageButton">
+        中文
+    </button>
+</nav>
+
+<header class="hero">
+    <div class="flower">✿</div>
+    <div class="eyebrow">PROJECT 02 · DATA SCIENCE</div>
+
+    <h1 lang="en">MangaDex Data Analysis</h1>
+    <h1 lang="zh">MangaDex 漫画数据分析</h1>
+
+    <p class="subtitle" lang="en">
+        Exploring manga characteristics, publication trends,
+        and completion status through data analysis,
+        statistical methods, and machine learning.
+    </p>
+
+    <p class="subtitle" lang="zh">
+        通过数据分析、统计方法和机器学习，
+        探索漫画特征、出版趋势及完结状态。
+    </p>
+
+    <div class="links">
+        <a class="link"
+           href="https://github.com/aigeremu/MangaDex-Data-Analysis"
+           target="_blank" rel="noopener">
+            GitHub Repository ↗
+        </a>
+    </div>
+</header>
+
+<section class="section">
+    <h2 lang="en">01. Project Overview</h2>
+    <h2 lang="zh">01. 项目概述</h2>
+
+    <p lang="en">
+        This project analyzes manga data collected from MangaDex.
+        Our work covers data collection, preprocessing,
+        exploratory data analysis, hypothesis testing,
+        time series forecasting, and machine learning.
+    </p>
+
+    <p lang="zh">
+        本项目对从 MangaDex 收集的漫画数据进行分析，
+        涵盖数据采集、数据预处理、探索性数据分析、
+        假设检验、时间序列预测和机器学习。
+    </p>
+
+    <p>
+        <strong>Team:</strong> Gagalings<br>
+        <strong>Members:</strong> Sagymbayeva A., Jiarken A.
+    </p>
+</section>
+
+<section class="section">
+    <h2 lang="en">02. Research Questions</h2>
+    <h2 lang="zh">02. 研究问题</h2>
+
+    <ul lang="en">
+        <li>How are manga titles distributed across languages and genres?</li>
+        <li>How do manga characteristics relate to publication and completion status?</li>
+        <li>How has manga upload activity changed over time?</li>
+        <li>Can manga completion status be predicted using metadata?</li>
+    </ul>
+
+    <ul lang="zh">
+        <li>不同语言和类型的漫画如何分布？</li>
+        <li>漫画特征与出版情况及完结状态有什么关系？</li>
+        <li>漫画上传活动随时间如何变化？</li>
+        <li>能否利用漫画元数据预测完结状态？</li>
+    </ul>
+</section>
+
+<section class="section">
+    <h2 lang="en">03. Dataset</h2>
+    <h2 lang="zh">03. 数据集</h2>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="number">25,152</div>
+            <div class="stat-label" lang="en">Manga Titles</div>
+            <div class="stat-label" lang="zh">漫画数量</div>
+        </div>
+
+        <div class="stat">
+            <div class="number">7</div>
+            <div class="stat-label" lang="en">Languages</div>
+            <div class="stat-label" lang="zh">语言种类</div>
+        </div>
+
+        <div class="stat">
+            <div class="number">50</div>
+            <div class="stat-label" lang="en">Processed Columns</div>
+            <div class="stat-label" lang="zh">处理后的数据列</div>
+        </div>
+    </div>
+
+    <p lang="en">
+        The dataset contains manga titles, original languages,
+        genres, publication years, chapter counts,
+        demographic categories, and completion status.
+        The final processed dataset contains 25,152 rows
+        and 50 columns.
+    </p>
+
+    <p lang="zh">
+        数据集包含漫画名称、原始语言、漫画类型、
+        出版年份、章节数量、读者群体及完结状态。
+        最终处理后的数据集包含 25,152 行和 50 列。
+    </p>
+</section>
+
+<section class="section">
+    <h2 lang="en">04. Methodology</h2>
+    <h2 lang="zh">04. 研究方法</h2>
+
+    <div class="grid">
+
+        <div class="method">
+            <h3 lang="en">Data Collection</h3>
+            <h3 lang="zh">数据采集</h3>
+            <p lang="en">
+                Collecting and organizing manga metadata
+                from MangaDex.
+            </p>
+            <p lang="zh">
+                从 MangaDex 收集并整理漫画元数据。
+            </p>
+        </div>
+
+        <div class="method">
+            <h3 lang="en">Data Preprocessing</h3>
+            <h3 lang="zh">数据预处理</h3>
+            <p lang="en">
+                Handling missing values, validating records,
+                controlling outliers, and engineering features.
+            </p>
+            <p lang="zh">
+                处理缺失值、验证数据、处理异常值并构建新特征。
+            </p>
+        </div>
+
+        <div class="method">
+            <h3 lang="en">Exploratory Data Analysis</h3>
+            <h3 lang="zh">探索性数据分析</h3>
+            <p lang="en">
+                Examining distributions and relationships
+                between manga characteristics.
+            </p>
+            <p lang="zh">
+                分析漫画特征的分布及变量之间的关系。
+            </p>
+        </div>
+
+        <div class="method">
+            <h3 lang="en">Statistical Analysis</h3>
+            <h3 lang="zh">统计分析</h3>
+            <p lang="en">
+                Applying t-tests, chi-square tests, ANOVA,
+                and Pearson correlation.
+            </p>
+            <p lang="zh">
+                使用 t 检验、卡方检验、方差分析和 Pearson 相关分析。
+            </p>
+        </div>
+
+        <div class="method">
+            <h3 lang="en">Time Series Analysis</h3>
+            <h3 lang="zh">时间序列分析</h3>
+            <p lang="en">
+                Investigating historical upload trends
+                and forecasting future activity.
+            </p>
+            <p lang="zh">
+                研究历史上传趋势并预测未来活动。
+            </p>
+        </div>
+
+        <div class="method">
+            <h3 lang="en">Machine Learning</h3>
+            <h3 lang="zh">机器学习</h3>
+            <p lang="en">
+                Predicting manga completion status
+                and examining feature importance.
+            </p>
+            <p lang="zh">
+                预测漫画完结状态并分析特征重要性。
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section">
+    <h2 lang="en">05. Key Findings</h2>
+    <h2 lang="zh">05. 主要研究结果</h2>
+
+    <div class="finding">
+        <h3 lang="en">Language Distribution</h3>
+        <h3 lang="zh">语言分布</h3>
+        <p lang="en">
+            Japanese and Korean manga dominate the dataset.
+        </p>
+        <p lang="zh">
+            日本和韩国漫画在数据集中占据主要地位。
+        </p>
+    </div>
+
+    <div class="finding">
+        <h3 lang="en">Genre Distribution</h3>
+        <h3 lang="zh">漫画类型分布</h3>
+        <p lang="en">
+            Romance is the most common genre,
+            followed by Action and Comedy.
+        </p>
+        <p lang="zh">
+            恋爱类漫画数量最多，其次是动作类和喜剧类。
+        </p>
+    </div>
+
+    <div class="finding">
+        <h3 lang="en">Publication Trends</h3>
+        <h3 lang="zh">出版趋势</h3>
+        <p lang="en">
+            Upload growth peaked in 2022
+            and subsequently plateaued.
+        </p>
+        <p lang="zh">
+            漫画上传增长在 2022 年达到峰值，
+            随后趋于平稳。
+        </p>
+    </div>
+
+    <div class="finding">
+        <h3 lang="en">Statistical Relationships</h3>
+        <h3 lang="zh">统计关系</h3>
+        <p lang="en">
+            The analysis identified relationships between
+            original language, genre, publication status,
+            and manga production characteristics.
+        </p>
+        <p lang="zh">
+            统计分析发现原始语言、漫画类型、
+            出版状态和漫画生产特征之间存在一定关系。
+        </p>
+    </div>
+
+    <div class="finding">
+        <h3 lang="en">Machine Learning Results</h3>
+        <h3 lang="zh">机器学习结果</h3>
+
+        <div class="stat">
+            <div class="number">68.6%</div>
+            <div class="stat-label" lang="en">
+                Reported Model Accuracy
+            </div>
+            <div class="stat-label" lang="zh">
+                项目报告中的模型准确率
+            </div>
+        </div>
+
+        <p lang="en">
+            The completion prediction model achieved
+            68.6% accuracy. The feature importance chart
+            identifies description length and publication year
+            as the two most important features.
+        </p>
+
+        <p lang="zh">
+            漫画完结状态预测模型的准确率为 68.6%。
+            特征重要性图显示，描述长度和出版年份
+            是最重要的两个预测特征。
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <h2 lang="en">06. Limitations</h2>
+    <h2 lang="zh">06. 研究局限性</h2>
+
+    <ul lang="en">
+        <li>Approximately 60% of demographic information was unknown.</li>
+        <li>Chapter information was missing for some ongoing manga.</li>
+        <li>User engagement data, such as ratings and follows, was not included.</li>
+    </ul>
+
+    <ul lang="zh">
+        <li>约 60% 的读者群体信息未知。</li>
+        <li>部分连载漫画缺少章节信息。</li>
+        <li>研究未包含评分和关注数量等用户互动数据。</li>
+    </ul>
+</section>
+
+<section class="section contribution">
+    <h2 lang="en">07. My Contribution</h2>
+    <h2 lang="zh">07. 个人贡献</h2>
+
+    <p lang="en">
+        This project was completed collaboratively by both
+        team members. We worked together throughout the project,
+        from data collection and analysis to the final presentation.
+    </p>
+
+    <p lang="zh">
+        本项目由两位组员共同完成。
+        从数据采集、数据分析到最终项目展示，
+        我们共同参与了整个研究过程。
+    </p>
+</section>
+
+<section class="section">
+    <h2 lang="en">08. Skills & Tools</h2>
+    <h2 lang="zh">08. 技能与工具</h2>
+
+    <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">pandas</span>
+        <span class="tag">Data Collection</span>
+        <span class="tag">Data Cleaning</span>
+        <span class="tag">EDA</span>
+        <span class="tag">Feature Engineering</span>
+        <span class="tag">Hypothesis Testing</span>
+        <span class="tag">Time Series Forecasting</span>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">Data Visualization</span>
+    </div>
+</section>
+
+<section class="section">
+    <h2 lang="en">09. Project Resources</h2>
+    <h2 lang="zh">09. 项目资料</h2>
+
+    <p lang="en">
+        The project notebook, dataset, and presentation
+        are available in the GitHub repository.
+    </p>
+
+    <p lang="zh">
+        项目代码、数据集和演示文稿均可在 GitHub 仓库中查看。
+    </p>
+
+    <div class="links">
+        <a class="link"
+           href="https://github.com/aigeremu/MangaDex-Data-Analysis"
+           target="_blank" rel="noopener">
+            View Project Files ↗
+        </a>
+
+        <a class="link" href="index.html">
+            <span lang="en">Back to Portfolio</span>
+            <span lang="zh">返回个人主页</span>
+        </a>
+    </div>
+</section>
+
+<footer>
+    <div class="flower">♡</div>
+    <p>Behind every number, there is a story.</p>
+    <p>© 2026 Aigeremu Jiaerken</p>
+</footer>
+
+</div>
+
+<script>
+function setLanguage(language) {
+    document.body.classList.toggle("chinese", language === "zh");
+    document.documentElement.lang = language;
+
+    document.getElementById("languageButton").textContent =
+        language === "zh" ? "English" : "中文";
+
+    localStorage.setItem("language", language);
+}
+
+function toggleLanguage() {
+    const isChinese = document.body.classList.contains("chinese");
+    setLanguage(isChinese ? "en" : "zh");
+}
+
+setLanguage(localStorage.getItem("language") || "en");
+</script>
+
+</body>
+</html>
